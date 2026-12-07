@@ -46,11 +46,11 @@ No. The array is passed through to the API as-is (src/index.ts:686-687), and the
 
 ## 5. `size` 参数传边长还是面积？
 
-两种都可以。`size` 可以是边长（1024 / 2048 / 4096 表示正方形，MCP 层会自动平方成面积，examples/mcp-server.ts:671-677），也可以直接传面积（如 4194304 = 2048×2048）。面积有效范围是 [1048576, 16777216]，越界会在底层自动夹取到边界值（src/index.ts:671-679）。
+两种都可以。`size` 可以是边长（1024 / 2048 / 4096 表示正方形，MCP 层会自动平方成面积，examples/mcp-server.ts:671-677），也可以直接传面积（如 4194304 = 2048×2048）。面积有效范围是 [1048576, 16777216]，越界会在底层自动夹取到边界值（src/index.ts:669-681）。
 
 **English — Does `size` take a side length or an area?**
 
-Both work. `size` can be a side length (1024 / 2048 / 4096 mean a square; the MCP layer squares it automatically, examples/mcp-server.ts:671-677), or an area directly (e.g. 4194304 = 2048×2048). The valid area range is [1048576, 16777216]; out-of-range values are clamped at the boundary (src/index.ts:671-679).
+Both work. `size` can be a side length (1024 / 2048 / 4096 mean a square; the MCP layer squares it automatically, examples/mcp-server.ts:671-677), or an area directly (e.g. 4194304 = 2048×2048). The valid area range is [1048576, 16777216]; out-of-range values are clamped at the boundary (src/index.ts:669-681).
 
 ## 6. `width` / `height` 需要成对传吗？
 
@@ -62,11 +62,11 @@ Yes. Both must be provided together to take effect (mcp.json:32-39, src/index.ts
 
 ## 7. 为什么审核没通过却提示「生成超时」？
 
-图片路径已修复：审核失败错误码 [50411, 50511, 50412, 50512, 50413]（src/index.ts:521-527）现在会被当作终态 FAILED 立即返回，不再误报为几分钟的超时（src/index.ts:598-619）。视频辅助接口（仅库用法，MCP 中已下线）目前只对 50411 做终态处理（src/index.ts:1173），其余审核码仍按普通错误抛出，已记录、待修复。
+图片路径已修复：审核失败错误码 [50411, 50511, 50412, 50512, 50413]（src/index.ts:521-527）现在会被当作终态 FAILED 立即返回，不再误报为几分钟的超时（src/index.ts:598-619）。视频辅助接口（仅库用法，MCP 中已下线）当前行为是仅把 50411 视为终态（src/index.ts:1173），其余审核码仍按普通错误抛出。
 
 **English — Why does a moderation rejection show up as a "timeout"?**
 
-The image path is fixed: moderation error codes [50411, 50511, 50412, 50512, 50413] (src/index.ts:521-527) are now treated as terminal FAILED and returned immediately instead of being misreported as a multi-minute timeout (src/index.ts:598-619). The video helpers (library use only, disabled in MCP) still treat only 50411 as terminal (src/index.ts:1173) and throw on the rest; this is recorded and pending a fix.
+The image path is fixed: moderation error codes [50411, 50511, 50412, 50512, 50413] (src/index.ts:521-527) are now treated as terminal FAILED and returned immediately instead of being misreported as a multi-minute timeout (src/index.ts:598-619). The video helpers (library use only, disabled in MCP) currently treat only 50411 as terminal (src/index.ts:1173) and throw on the rest.
 
 ## 8. `.env` 会覆盖 MCP 客户端传入的密钥吗？
 
